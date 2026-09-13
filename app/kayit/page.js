@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import { kayitOlustur } from "../../lib/actions";
+import Link from "next/link";
+import styles from "./page.module.css";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -18,45 +20,33 @@ export default function RegisterPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setStatus(null);
 
-    if (
-      name.trim() === "" ||
-      surname.trim() === "" ||
-      email.trim() === "" ||
-      phone.trim() === "" ||
-      birthDate.trim() === "" ||
-      city.trim() === ""
-    ) {
+    if (!name.trim() || !surname.trim() || !email.trim() || !phone.trim() || !birthDate.trim() || !city.trim()) {
       setStatus({ type: "error", message: "Lütfen zorunlu alanları doldurun." });
       return;
     }
 
-    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!isValidEmail) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setStatus({ type: "error", message: "Geçerli bir email adresi girin." });
       return;
     }
 
-    const hasOnlyValidPhoneChars = /^[0-9\s()+-]+$/.test(phone);
-    if (!hasOnlyValidPhoneChars) {
+    if (!/^[0-9\s()+-]+$/.test(phone)) {
       setStatus({ type: "error", message: "Telefon numarası sadece rakam içermeli." });
       return;
     }
 
-    const digitsOnly = phone.replace(/\D/g, "");
-    if (digitsOnly.length < 10) {
+    if (phone.replace(/\D/g, "").length < 10) {
       setStatus({ type: "error", message: "Telefon numarası en az 10 haneli olmalı." });
       return;
     }
 
-    // Doğum tarihinden yaş hesaplama
     const birth = new Date(birthDate);
     const today = new Date();
     let age = today.getFullYear() - birth.getFullYear();
     const monthDiff = today.getMonth() - birth.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-      age--;
-    }
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) age--;
 
     if (isNaN(age) || age < 13) {
       setStatus({ type: "error", message: "Geçerli bir doğum tarihi girin (13 yaş ve üzeri)." });
@@ -94,69 +84,66 @@ export default function RegisterPage() {
   }
 
   return (
-    <div>
-      <h1>Kayıt Formu</h1>
-      {status && (
-        <p style={{ color: status.type === "error" ? "red" : "green" }}>
-          {status.message}
-        </p>
-      )}
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>İsim: </label>
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
+    <div className={styles.page}>
+      <main className={styles.card}>
+        <h1 className={styles.title}>Kayıt Formu</h1>
+        <p className={styles.subtitle}>Topluluğumuza katılmak için aşağıdaki formu doldurun.</p>
 
-        <div>
-          <label>Soyad: </label>
-          <input type="text" value={surname} onChange={(e) => setSurname(e.target.value)} />
-        </div>
+        {status && (
+          <p className={status.type === "error" ? styles.error : styles.success}>{status.message}</p>
+        )}
 
-        <div>
-          <label>Email: </label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
+        {status?.type === "success" && (
+          <Link href="/form2" className={styles.nextLink}>Deneyim Alanına Git →</Link>
+        )}
 
-        <div>
-          <label>Telefon: </label>
-          <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
-        </div>
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.grid}>
+            <label className={styles.field}>
+              <span>İsim</span>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+            </label>
+            <label className={styles.field}>
+              <span>Soyad</span>
+              <input type="text" value={surname} onChange={(e) => setSurname(e.target.value)} />
+            </label>
+            <label className={styles.field}>
+              <span>Email</span>
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </label>
+            <label className={styles.field}>
+              <span>Telefon</span>
+              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            </label>
+            <label className={styles.field}>
+              <span>Doğum Tarihi</span>
+              <input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
+            </label>
+            <label className={styles.field}>
+              <span>Şehir</span>
+              <input type="text" value={city} onChange={(e) => setCity(e.target.value)} />
+            </label>
+            <label className={`${styles.field} ${styles.fullWidth}`}>
+              <span>İlgi Alanları (opsiyonel)</span>
+              <input type="text" value={interests} onChange={(e) => setInterests(e.target.value)} placeholder="Örn: müzik, spor, teknoloji" />
+            </label>
+            <label className={`${styles.field} ${styles.fullWidth}`}>
+              <span>Bizi Nereden Duydunuz (opsiyonel)</span>
+              <select value={howHeard} onChange={(e) => setHowHeard(e.target.value)}>
+                <option value="">Seçiniz</option>
+                <option value="instagram">Instagram</option>
+                <option value="arkadas">Arkadaş Tavsiyesi</option>
+                <option value="etkinlik">Etkinlik</option>
+                <option value="diger">Diğer</option>
+              </select>
+            </label>
+          </div>
 
-        <div>
-          <label>Doğum Tarihi: </label>
-          <input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />
-        </div>
-
-        <div>
-          <label>Şehir: </label>
-          <input type="text" value={city} onChange={(e) => setCity(e.target.value)} />
-        </div>
-
-        <div>
-          <label>İlgi Alanları (opsiyonel): </label>
-          <input
-            type="text"
-            value={interests}
-            onChange={(e) => setInterests(e.target.value)}
-            placeholder="Örn: müzik, spor, teknoloji"
-          />
-        </div>
-
-        <div>
-          <label>Bizi Nereden Duydunuz (opsiyonel): </label>
-          <select value={howHeard} onChange={(e) => setHowHeard(e.target.value)}>
-            <option value="">Seçiniz</option>
-            <option value="instagram">Instagram</option>
-            <option value="arkadas">Arkadaş Tavsiyesi</option>
-            <option value="etkinlik">Etkinlik</option>
-            <option value="diger">Diğer</option>
-          </select>
-        </div>
-
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Gönderiliyor..." : "Gönder"}
-        </button>
-      </form>
+          <button type="submit" className={styles.submit} disabled={isSubmitting}>
+            {isSubmitting ? "Gönderiliyor..." : "Gönder"}
+          </button>
+        </form>
+      </main>
     </div>
   );
 }
