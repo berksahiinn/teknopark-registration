@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./page.module.css";
+import { deneyimKaydiOlustur } from "../../lib/actions";
 
 const INSTAGRAM_URL = "https://www.instagram.com/teknoparkizmirgo/";
 
@@ -14,32 +15,28 @@ export default function ExperienceForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
-
+  
     if (!fullName.trim() || !department.trim()) {
       setError("Lütfen ad soyad ve bölüm alanlarını doldurun.");
       return;
     }
-
+  
     setIsSubmitting(true);
-
-    try {
-      const res = await fetch("/api/deneyim-kayit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName: fullName.trim(), department: department.trim() }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Kayıt sırasında bir hata oluştu.");
-      }
-
-      window.location.href = INSTAGRAM_URL;
-    } catch (err) {
-      setError(err.message || "Kayıt sırasında bir hata oluştu.");
+  
+    const result = await deneyimKaydiOlustur({
+      fullName: fullName.trim(),
+      department: department.trim(),
+    });
+  
+    if (!result.basari) {
+      setError(result.mesaj);
       setIsSubmitting(false);
+      return;
     }
+  
+    window.location.href = INSTAGRAM_URL;
   }
+  
 
   return (
     <div className={styles.page}>
