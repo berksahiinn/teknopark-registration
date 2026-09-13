@@ -1,6 +1,8 @@
 "use client";
 
+
 import { useState } from "react";
+import { kayitOlustur } from "../../lib/actions";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -14,7 +16,7 @@ export default function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (
@@ -63,8 +65,19 @@ export default function RegisterPage() {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      setStatus({ type: "success", message: "Kaydınız alındı!" });
+    const result = await kayitOlustur({
+      name,
+      surname,
+      email,
+      phone,
+      birthDate,
+      city,
+      interests,
+      howHeard,
+    });
+  
+    if (result.basari) {
+      setStatus({ type: "success", message: result.mesaj });
       setName("");
       setSurname("");
       setEmail("");
@@ -73,8 +86,11 @@ export default function RegisterPage() {
       setCity("");
       setInterests("");
       setHowHeard("");
-      setIsSubmitting(false);
-    }, 1500);
+    } else {
+      setStatus({ type: "error", message: result.mesaj });
+    }
+  
+    setIsSubmitting(false);
   }
 
   return (
