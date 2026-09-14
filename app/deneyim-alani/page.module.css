@@ -1,11 +1,12 @@
 .page {
-  --background: #fafafa;
+  --tp-dark: #3a3a3f;
+  --tp-green: #8dc63f;
+  --tp-green-hover: #78ad35;
+  --text-primary: #2d2d31;
+  --text-secondary: #6b6b70;
+  --background: #f4f5f6;
   --foreground: #fff;
-  --text-primary: #000;
-  --text-secondary: #666;
-  --accent: #000;
-  --accent-hover: #383838;
-  --border: #ebebeb;
+  --border: #e4e4e7;
   --error: #c0392b;
 
   box-sizing: border-box;
@@ -25,7 +26,8 @@
   width: 100%;
   max-width: 480px;
   background: var(--foreground);
-  border-radius: 20px;
+  border-top: 6px solid var(--tp-green);
+  border-radius: 16px;
   padding: clamp(28px, 5vw, 48px);
   display: flex;
   flex-direction: column;
@@ -34,8 +36,8 @@
 
 .title {
   font-size: clamp(24px, 4vw, 32px);
-  font-weight: 600;
-  letter-spacing: -1px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
   color: var(--text-primary);
 }
 
@@ -74,16 +76,16 @@
   width: 100%;
 }
 
-.field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.field input:focus { outline: 2px solid var(--tp-green); outline-offset: 1px; }
 
 .submit {
   margin-top: 8px;
-  height: 48px;
+  height: 52px;
   border-radius: 12px;
   border: none;
-  background: var(--accent);
-  color: var(--background);
-  font-weight: 600;
+  background: var(--tp-green);
+  color: #fff;
+  font-weight: 700;
   font-size: 15px;
   cursor: pointer;
   transition: 0.2s;
@@ -93,11 +95,11 @@
 
 .linkButton {
   margin-top: 8px;
-  height: 48px;
+  height: 52px;
   border-radius: 12px;
-  background: var(--accent);
-  color: var(--background);
-  font-weight: 600;
+  background: var(--tp-green);
+  color: #fff;
+  font-weight: 700;
   font-size: 15px;
   text-decoration: none;
   display: flex;
@@ -107,19 +109,16 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .submit:hover:not(:disabled) { background: var(--accent-hover); }
-  .linkButton:hover { background: var(--accent-hover); }
+  .submit:hover:not(:disabled) { background: var(--tp-green-hover); }
+  .linkButton:hover { background: var(--tp-green-hover); }
 }
 
 @media (prefers-color-scheme: dark) {
   .page {
-    --background: #000;
-    --foreground: #0a0a0a;
-    --text-primary: #ededed;
-    --text-secondary: #999;
-    --accent: #ededed;
-    --accent-hover: #ccc;
-    --border: #1a1a1a;
+    --background: #2d2d31;
+    --foreground: #3a3a3f;
+    --text-primary: #f2f2f3;
+    --text-secondary: #b5b5b9;
+    --border: #4a4a4f;
   }
-  .submit, .linkButton { color: #000; }
 }
