@@ -36,36 +36,38 @@
   padding: clamp(32px, 6vw, 120px) clamp(20px, 6vw, 60px);
 }
 
-.logo {
-  max-width: 100%;
-  height: auto;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.intro {
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.brandText {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: clamp(12px, 2vw, 24px);
-  width: 100%;
+  gap: 2px;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: clamp(28px, 5vw, 40px);
+.brandName {
+  font-size: clamp(20px, 4vw, 26px);
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -1.6px;
-  text-wrap: balance;
+  letter-spacing: -0.4px;
   color: var(--text-primary);
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: clamp(16px, 2.5vw, 18px);
-  line-height: 1.7;
-  text-wrap: balance;
+.brandTagline {
+  font-size: clamp(13px, 2vw, 15px);
+  font-weight: 500;
   color: var(--text-secondary);
+  letter-spacing: 0.3px;
 }
 
 .ctas {
@@ -122,9 +124,6 @@ a.secondary {
 }
 
 @media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
   .page {
     --background: #000;
     --foreground: #000;
