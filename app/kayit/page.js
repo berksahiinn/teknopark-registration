@@ -2,7 +2,7 @@
 
 
 import { useState } from "react";
-import { kayitOlustur } from "../../lib/actions";
+import { kayitOlustur } from "../../lib/registrationActions";
 import Link from "next/link";
 import styles from "./page.module.css";
 
@@ -94,7 +94,7 @@ export default function RegisterPage() {
         )}
 
         {status?.type === "success" && (
-          <Link href="/form2" className={styles.nextLink}>Deneyim Alanına Git →</Link>
+          <Link href="/deneyim-alani" className={styles.nextLink}>Deneyim Alanına Git →</Link>
         )}
 
         <form className={styles.form} onSubmit={handleSubmit}>

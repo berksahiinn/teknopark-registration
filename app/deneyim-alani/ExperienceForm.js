@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styles from "./page.module.css";
-import { deneyimKaydiOlustur } from "../../lib/actions";
+import { deneyimKaydiOlustur } from "../../lib/registrationActions";
 
 const INSTAGRAM_URL = "https://www.instagram.com/teknoparkizmirgo/";
 

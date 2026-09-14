@@ -1,27 +1,8 @@
-import { promises as fs } from "fs";
-import path from "path";
 import { NextResponse } from "next/server";
+import { supabase } from "../../../lib/supabaseClient";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "kayitlar.json");
-
-async function readEntries() {
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf-8");
-    return JSON.parse(raw);
-  } catch (err) {
-    if (err.code === "ENOENT") return [];
-    throw err;
-  }
-}
-
-async function writeEntries(entries) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(entries, null, 2), "utf-8");
-}
 
 export async function POST(request) {
   let body;
@@ -48,16 +29,28 @@ export async function POST(request) {
     return NextResponse.json({ error: "Geçerli bir email adresi girin." }, { status: 400 });
   }
 
-  const entries = await readEntries();
+  const { error } = await supabase.from("topluluk_kayit").insert({
+    name,
+    surname,
+    email,
+    phone,
+    birth_date: birthDate,
+    city,
+    interests: interests || null,
+    how_heard: howHeard || null,
+  });
 
-  const newEntry = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
-    name, surname, email, phone, birthDate, city, interests, howHeard,
-    registeredAt: new Date().toISOString(),
-  };
+  if (error) {
+    if (error.code === "23505") {
+      return NextResponse.json(
+        { error: "Bu e-posta adresiyle zaten kayıt oluşturulmuş." },
+        { status: 409 },
+      );
+    }
 
-  entries.push(newEntry);
-  await writeEntries(entries);
+    console.error("Topluluk kayıt hatası:", error);
+    return NextResponse.json({ error: "Kayıt sırasında bir hata oluştu." }, { status: 500 });
+  }
 
   const response = NextResponse.json({ success: true }, { status: 201 });
   response.cookies.set("tp_kayit", "1", {

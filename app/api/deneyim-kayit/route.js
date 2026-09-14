@@ -1,29 +1,26 @@
-import { promises as fs } from "fs";
-import path from "path";
+import { supabase } from "../../../lib/supabaseClient";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "deneyim-kayitlari.json");
-
-async function readEntries() {
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf-8");
-    return JSON.parse(raw);
-  } catch (err) {
-    if (err.code === "ENOENT") return [];
-    throw err;
-  }
-}
-
-async function writeEntries(entries) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(entries, null, 2), "utf-8");
-}
-
 export async function GET() {
-  const entries = await readEntries();
+  const { data, error } = await supabase
+    .from("deneyim_alani")
+    .select("id, full_name, department, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Deneyim kayıtları okuma hatası:", error);
+    return Response.json({ error: "Kayıtlar alınırken bir hata oluştu." }, { status: 500 });
+  }
+
+  const entries = data.map((entry) => ({
+    id: entry.id,
+    fullName: entry.full_name,
+    department: entry.department,
+    registeredAt: entry.created_at,
+  }));
+
   return Response.json({ entries });
 }
 
@@ -42,15 +39,23 @@ export async function POST(request) {
     return Response.json({ error: "Ad soyad ve bölüm zorunludur." }, { status: 400 });
   }
 
-  const entries = await readEntries();
-  const newEntry = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
-    fullName, department,
-    registeredAt: new Date().toISOString(),
-  };
+  const { data, error } = await supabase
+    .from("deneyim_alani")
+    .insert({ full_name: fullName, department })
+    .select("id, full_name, department, created_at")
+    .single();
 
-  entries.push(newEntry);
-  await writeEntries(entries);
+  if (error) {
+    console.error("Deneyim kayıt hatası:", error);
+    return Response.json({ error: "Kayıt sırasında bir hata oluştu." }, { status: 500 });
+  }
+
+  const newEntry = {
+    id: data.id,
+    fullName: data.full_name,
+    department: data.department,
+    registeredAt: data.created_at,
+  };
 
   return Response.json({ success: true, entry: newEntry }, { status: 201 });
 }

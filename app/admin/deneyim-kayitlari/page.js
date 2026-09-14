@@ -1,19 +1,25 @@
-import { promises as fs } from "fs";
-import path from "path";
+import { supabase } from "../../../lib/supabaseClient";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 
-const DATA_FILE = path.join(process.cwd(), "data", "deneyim-kayitlari.json");
-
 async function getEntries() {
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf-8");
-    return JSON.parse(raw);
-  } catch (err) {
-    if (err.code === "ENOENT") return [];
-    throw err;
+  const { data, error } = await supabase
+    .from("deneyim_alani")
+    .select("id, full_name, department, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Admin deneyim kayıtları okuma hatası:", error);
+    throw new Error("Deneyim kayıtları alınamadı.");
   }
+
+  return data.map((entry) => ({
+    id: entry.id,
+    fullName: entry.full_name,
+    department: entry.department,
+    registeredAt: entry.created_at,
+  }));
 }
 
 export default async function AdminDeneyimKayitlariPage() {
