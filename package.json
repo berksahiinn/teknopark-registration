@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
+    "country-codes-list": "^3.1.1",
+    "libphonenumber-js": "^1.13.13",
     "next": "16.3.4",
     "react": "19.2.8",
     "react-dom": "19.2.8"
