@@ -34,6 +34,74 @@
 .empty { color: var(--text-secondary); font-size: 15px; }
 .tableWrapper { overflow-x: auto; }
 
+.exportButton {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.exportButton:disabled { opacity: 0.5; cursor: not-allowed; }
+.exportButton:not(:disabled):hover { background: var(--border); }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.navLink {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+
+.navLink:hover { background: var(--border); }
+
+.navLinkActive {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+  font-weight: 600;
+}
+
+.searchInput {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badgeYes { background: #e6f6ea; color: #1a7f3c; }
+.badgeNo { background: #f2f2f2; color: #666; }
+
+@media (prefers-color-scheme: dark) {
+  .badgeYes { background: #123420; color: #6fd497; }
+  .badgeNo { background: #1a1a1a; color: #999; }
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

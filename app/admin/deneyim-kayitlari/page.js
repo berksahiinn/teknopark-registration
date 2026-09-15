@@ -1,7 +1,15 @@
 import { supabase } from "../../../lib/supabaseClient";
 import styles from "./page.module.css";
+import CsvExportButton from "../CsvExportButton";
+import AdminNav from "../AdminNav";
 
 export const dynamic = "force-dynamic";
+
+const csvColumns = [
+  { key: "fullName", label: "Ad Soyad" },
+  { key: "department", label: "Bölüm" },
+  { key: "registeredAt", label: "Kayıt Zamanı" },
+];
 
 async function getEntries() {
   const { data, error } = await supabase
@@ -28,8 +36,16 @@ export default async function AdminDeneyimKayitlariPage() {
   return (
     <div className={styles.page}>
       <main className={styles.container}>
+        <AdminNav active="/admin/deneyim-kayitlari" />
         <h1 className={styles.title}>Deneyim Alanı Kayıtları</h1>
         <p className={styles.count}>Toplam kayıt: {entries.length}</p>
+
+        <CsvExportButton
+          rows={entries}
+          columns={csvColumns}
+          filename="deneyim-alani-kayitlari.csv"
+          className={styles.exportButton}
+        />
 
         {entries.length === 0 ? (
           <p className={styles.empty}>Henüz kayıt yok.</p>

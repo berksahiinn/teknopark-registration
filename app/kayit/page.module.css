@@ -74,6 +74,27 @@
   margin-top: -10px;
 }
 
+.backButton {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--foreground);
+  color: var(--text-primary);
+  font-size: 18px;
+  text-decoration: none;
+  margin-bottom: -4px;
+  transition: 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backButton:hover { background: var(--border); }
+}
+
 .form { display: flex; flex-direction: column; gap: 20px; }
 
 .grid {

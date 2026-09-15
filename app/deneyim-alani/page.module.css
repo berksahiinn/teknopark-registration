@@ -108,6 +108,36 @@
   transition: 0.2s;
 }
 
+.backButton {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--foreground);
+  color: var(--text-primary);
+  font-size: 18px;
+  text-decoration: none;
+  margin-bottom: -4px;
+  transition: 0.2s;
+}
+
+.errorLink {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tp-green-hover);
+  text-decoration: underline;
+  margin-top: -12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backButton:hover { background: var(--border); }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .submit:hover:not(:disabled) { background: var(--tp-green-hover); }
   .linkButton:hover { background: var(--tp-green-hover); }

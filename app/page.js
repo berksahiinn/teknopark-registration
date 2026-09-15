@@ -21,9 +21,11 @@ export default function Home() {
         </div>
 
         <div className={styles.ctas}>
-          {/* Sadece ana kayıt formu butonu kalıyor */}
           <Link className={styles.primary} href="/kayit">
             Kayıt Formuna Git
+          </Link>
+          <Link className={styles.secondary} href="/deneyim-alani">
+            Deneyim Alanına Git
           </Link>
         </div>
       </main>

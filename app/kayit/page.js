@@ -396,6 +396,7 @@ const grades = ["Hazırlık", "1. Sınıf", "2. Sınıf", "3. Sınıf", "4. Sın
   return (
     <div className={styles.page}>
       <main className={styles.card}>
+        <Link href="/" className={styles.backButton} aria-label="Ana sayfaya dön">←</Link>
         <h1 className={styles.title}>Kayıt Formu</h1>
         <p className={styles.subtitle}>Lütfen topluluğumuza katılmak için aşağıdaki formu doldurun.</p>
 
