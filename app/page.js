@@ -21,12 +21,9 @@ export default function Home() {
         </div>
 
         <div className={styles.ctas}>
-          {/* Next.js'te sayfa içi yönlendirmeler için <a> yerine <Link> kullanılır */}
+          {/* Sadece ana kayıt formu butonu kalıyor */}
           <Link className={styles.primary} href="/kayit">
             Kayıt Formuna Git
-          </Link>
-          <Link className={styles.secondary} href="/deneyim-alani">
-            Deneyim Alanı
           </Link>
         </div>
       </main>
